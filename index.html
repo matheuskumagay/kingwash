@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>King Wash - Agendamento</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+font-family: Arial;
+background:#111;
+color:white;
+text-align:center;
+padding:20px;
+}
+.container{
+background:#1f1f1f;
+padding:20px;
+border-radius:15px;
+max-width:400px;
+margin:auto;
+}
+input, select, button{
+width:100%;
+padding:10px;
+margin:8px 0;
+border-radius:8px;
+border:none;
+font-size:16px;
+}
+button{
+background:#00c853;
+color:white;
+font-weight:bold;
+}
+h1{
+color:#00e676;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>🚗 King Wash</h1>
+<p>Agende seu horário online</p>
+
+<form onsubmit="enviarWhats(event)">
+<input type="text" id="nome" placeholder="Seu nome" required>
+<input type="text" id="placa" placeholder="Placa do carro" required>
+<input type="tel" id="telefone" placeholder="Telefone" required>
+
+<select id="horario" required>
+<option value="">Selecione o horário</option>
+<option>08:00</option>
+<option>09:00</option>
+<option>10:00</option>
+<option>11:00</option>
+<option>12:00</option>
+<option>13:00</option>
+<option>14:00</option>
+<option>15:00</option>
+<option>16:00</option>
+<option>17:00</option>
+</select>
+
+<input type="date" id="data" required>
+
+<button type="submit">Confirmar pelo WhatsApp</button>
+</form>
+</div>
+
+<script>
+function enviarWhats(event){
+event.preventDefault();
+
+let nome = document.getElementById("nome").value;
+let placa = document.getElementById("placa").value;
+let telefone = document.getElementById("telefone").value;
+let horario = document.getElementById("horario").value;
+let data = document.getElementById("data").value;
+
+let mensagem = `Olá King Wash! Quero agendar:%0A
+Nome: ${nome}%0A
+Placa: ${placa}%0A
+Telefone: ${telefone}%0A
+Data: ${data}%0A
+Horário: ${horario}`;
+
+window.open(`https://wa.me/5511986429094?text=${mensagem}`, "_blank");
+}
+</script>
+
+</body>
+</html>
